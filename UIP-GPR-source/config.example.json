@@ -1,0 +1,111 @@
+{
+  "random_forest": {
+    "cv_folds": 3,
+    "cv_seed": 27,
+    "committee": [
+      {
+        "n_estimators": 32,
+        "max_depth": 4,
+        "min_samples_split": 4,
+        "min_samples_leaf": 2,
+        "max_features": 0.8,
+        "bootstrap": true,
+        "criterion": "mse",
+        "random_state": 13,
+        "n_jobs": 1
+      },
+      {
+        "n_estimators": 48,
+        "max_depth": 5,
+        "min_samples_split": 4,
+        "min_samples_leaf": 2,
+        "max_features": 0.7,
+        "bootstrap": true,
+        "criterion": "mse",
+        "random_state": 23,
+        "n_jobs": 1
+      },
+      {
+        "n_estimators": 64,
+        "max_depth": 4,
+        "min_samples_split": 6,
+        "min_samples_leaf": 2,
+        "max_features": 0.9,
+        "bootstrap": false,
+        "criterion": "mse",
+        "random_state": 33,
+        "n_jobs": 1
+      }
+    ]
+  },
+  "active_learning": {
+    "candidate_pool_size": 256,
+    "batch_size": 4,
+    "seed": 37
+  },
+  "fusion": {
+    "numel": 2,
+    "cv_folds": 3,
+    "cv_seed": 47,
+    "augmentation_seed": 57
+  },
+  "gpr": {
+    "kernel_families": [
+      "matern25",
+      "rbf"
+    ],
+    "virtual_alphas": [
+      0.25,
+      2.5
+    ],
+    "seed": 67,
+    "n_restarts_optimizer": 0,
+    "real_alpha": 1e-06,
+    "length_scale": 0.75,
+    "length_scale_bounds": [
+      0.1,
+      8.0
+    ],
+    "constant_value": 0.8,
+    "constant_value_bounds": [
+      0.02,
+      25.0
+    ],
+    "noise_level": 0.05,
+    "noise_level_bounds": [
+      0.0005,
+      1.0
+    ]
+  },
+  "ga": {
+    "init": [
+      0.6,
+      0.4
+    ],
+    "n_gen": 4,
+    "n_pop": 12,
+    "random_state": 77,
+    "cxpb": 0.65,
+    "mutpb": 0.25,
+    "indpb": 0.15,
+    "tournsize": 2
+  },
+  "inverse_design": {
+    "c1": 1.3,
+    "c2": 1.7,
+    "wmin": 0.35,
+    "wmax": 0.8,
+    "ga_iter_min": 2,
+    "ga_iter_max": 5,
+    "iter_gamma": 4,
+    "ga_num_min": 4,
+    "ga_num_max": 10,
+    "num_beta": 6,
+    "tourn_size": 2,
+    "cxpd": 0.65,
+    "mutpd": 0.2,
+    "indpd": 0.3,
+    "pso_iter": 8,
+    "swarm_size": 12
+  }
+}
